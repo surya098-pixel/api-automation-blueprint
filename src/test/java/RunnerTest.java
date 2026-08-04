@@ -5,7 +5,7 @@ import org.junit.runner.RunWith;
 @RunWith(Cucumber.class)
 @CucumberOptions(
         features = "src/main/resources/featureTestCases",
-        glue = {"stepDefinitions", "modules"},
+        glue = {"stepDefinitions"},
         plugin = {
                 "pretty",
                 "html:target/cucumber-html-reports/report.html",

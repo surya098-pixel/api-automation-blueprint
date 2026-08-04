@@ -5,6 +5,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Added
+- **Chained request example** — `Posts.feature` fetches a user, extracts their id, lists their posts, and verifies every returned post's `userId` matches
+- `PostsModule` with `listPostsForUser(userId)` — real correlation between `/users` and `/posts`
+- **WireMock example** — `src/test/java/wiremock/WireMockExampleTest.java` demonstrates contract testing, error-path simulation, and request verification
+- `wiremock-standalone` dep (test scope)
+- Surefire now runs both Cucumber runner and plain JUnit `*Test.java` tests
+
+### Changed
+- `RunnerTest` glue reduced to `stepDefinitions` (modules don't contain glue code)
+
 ## [0.1.0] - 2026-08-05
 
 ### Added

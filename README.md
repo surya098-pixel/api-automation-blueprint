@@ -29,7 +29,9 @@ This template captures that architecture in a **generic, forkable form**.
 | Reusable request spec (base URI, headers, auth, filters) | ✅ |
 | Common assertions helper (status, response time, schema, JSONPath) | ✅ |
 | JSON schema contract testing | ✅ |
-| Tag-driven execution (`@smoke`, `@regression`, `@users`) | ✅ |
+| Tag-driven execution (`@smoke`, `@regression`, `@users`, `@chained`) | ✅ |
+| **Chained request example** — fetch a user, extract id, list their posts, verify consistency | ✅ |
+| **WireMock example** — contract testing + offline / error-path scenarios | ✅ |
 | GitHub Actions CI with tag/env inputs | ✅ |
 | Cucumber HTML + JSON reports | ✅ |
 | Lombok, AssertJ, SLF4J + Logback | ✅ |
@@ -152,6 +154,36 @@ HTML reports are uploaded as artifacts on every run, pass or fail.
 Enterprise-scale API test frameworks used in production e-commerce platforms — where the same layered pattern scales to hundreds of services and thousands of scenarios. This is that pattern, distilled and generalized.
 
 Sample tests hit [JSONPlaceholder](https://jsonplaceholder.typicode.com) — a free public REST demo API — so `mvn verify` works out of the box with zero setup.
+
+## Chained requests (the real-world pattern)
+
+`Posts.feature` demonstrates the most common shape of a real API test: **make request A, extract a value from the response, use it in request B**, then verify the two are consistent.
+
+```gherkin
+Given I fetch the user list
+When I extract the id of the first user
+And I list posts for the extracted user
+Then every post in the response belongs to the extracted user
+```
+
+This validates real referential integrity across two live endpoints — exactly what you'd write to catch a regression where `GET /users/1/posts` starts returning posts owned by a different user.
+
+## WireMock — contract testing & offline runs
+
+`src/test/java/wiremock/WireMockExampleTest.java` shows how to run the same framework against a **locally-hosted mock server** instead of a real API. Useful when:
+
+- The upstream API is flaky, slow, or costs money per call
+- You need to force error paths (500s, timeouts, malformed JSON) that a real API won't reliably produce
+- You want to verify **your client** sends the right requests (URL, headers, body shape) — this is *contract testing*
+- CI has no network access to the real API
+
+```java
+server.stubFor(get(urlEqualTo("/api/health"))
+    .willReturn(aResponse().withStatus(200).withBody("{\"status\":\"ok\"}")));
+
+server.verify(putRequestedFor(urlEqualTo("/api/users/42"))
+    .withRequestBody(matchingJsonPath("$.name", equalTo("morpheus"))));
+```
 
 ## Part of the QA Blueprint series
 
