@@ -18,6 +18,11 @@ on:
         required: false
         default: ''
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   test:
     name: RestAssured + Cucumber
@@ -57,3 +62,33 @@ jobs:
           name: cucumber-json-report
           path: target/cucumber-reports/
           retention-days: 14
+
+  deploy-report:
+    name: Deploy sample report to GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download Cucumber HTML report
+        uses: actions/download-artifact@v4
+        with:
+          name: cucumber-html-report
+          path: pages-content
+
+      - name: Ensure an index.html exists at the root
+        run: |
+          if [ ! -f pages-content/index.html ]; then
+            if [ -f pages-content/report.html ]; then
+              cp pages-content/report.html pages-content/index.html
+            fi
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-content
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

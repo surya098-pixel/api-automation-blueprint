@@ -4,10 +4,13 @@
 > A drop-in blueprint for teams building enterprise-scale API test suites.
 
 [![API Tests](https://github.com/surya098-pixel/api-automation-blueprint/actions/workflows/api-tests.yml/badge.svg)](https://github.com/surya098-pixel/api-automation-blueprint/actions/workflows/api-tests.yml)
+[![Live Report](https://img.shields.io/badge/live-Cucumber%20report-23D96C?logo=github)](https://surya098-pixel.github.io/api-automation-blueprint/)
 [![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org)
 [![RestAssured](https://img.shields.io/badge/RestAssured-5.5-25A162)](https://rest-assured.io)
 [![Cucumber](https://img.shields.io/badge/Cucumber-7.20-23D96C?logo=cucumber&logoColor=white)](https://cucumber.io)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+👉 **[View a live sample report](https://surya098-pixel.github.io/api-automation-blueprint/)** — auto-published from CI on every push to `main`.
 
 ---
 

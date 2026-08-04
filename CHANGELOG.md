@@ -5,15 +5,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-08-05
+
 ### Added
 - **Chained request example** — `Posts.feature` fetches a user, extracts their id, lists their posts, and verifies every returned post's `userId` matches
 - `PostsModule` with `listPostsForUser(userId)` — real correlation between `/users` and `/posts`
 - **WireMock example** — `src/test/java/wiremock/WireMockExampleTest.java` demonstrates contract testing, error-path simulation, and request verification
 - `wiremock-standalone` dep (test scope)
+- **`ScenarioContext`** wired via `cucumber-picocontainer` — shared state (lastResponse + kv store) across step classes
 - Surefire now runs both Cucumber runner and plain JUnit `*Test.java` tests
+- **Live sample report** auto-deployed to GitHub Pages on every push to `main`
 
 ### Changed
 - `RunnerTest` glue reduced to `stepDefinitions` (modules don't contain glue code)
+- Both step classes now share state via `ScenarioContext` constructor injection instead of private fields
+
+[0.2.0]: https://github.com/surya098-pixel/api-automation-blueprint/releases/tag/v0.2.0
 
 ## [0.1.0] - 2026-08-05
 
