@@ -131,28 +131,6 @@
                 </configuration>
             </plugin>
 
-            <plugin>
-                <groupId>net.masterthought</groupId>
-                <artifactId>maven-cucumber-reporting</artifactId>
-                <version>5.8.4</version>
-                <configuration>
-                    <projectName>API Automation Blueprint</projectName>
-                    <outputDirectory>${project.build.directory}/cucumber-html-reports</outputDirectory>
-                    <inputDirectory>${project.build.directory}/cucumber-reports</inputDirectory>
-                    <jsonFiles>
-                        <param>Cucumber.json</param>
-                    </jsonFiles>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>execution</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>generate</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
         </plugins>
     </build>
 </project>

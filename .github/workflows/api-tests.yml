@@ -50,10 +50,10 @@ jobs:
           path: target/cucumber-html-reports/
           retention-days: 14
 
-      - name: Upload masterthought aggregated report
+      - name: Upload Cucumber JSON report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: masterthought-report
-          path: target/cucumber-html-reports/
+          name: cucumber-json-report
+          path: target/cucumber-reports/
           retention-days: 14

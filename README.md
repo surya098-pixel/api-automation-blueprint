@@ -31,7 +31,7 @@ This template captures that architecture in a **generic, forkable form**.
 | JSON schema contract testing | ✅ |
 | Tag-driven execution (`@smoke`, `@regression`, `@users`) | ✅ |
 | GitHub Actions CI with tag/env inputs | ✅ |
-| Masterthought aggregated HTML report | ✅ |
+| Cucumber HTML + JSON reports | ✅ |
 | Lombok, AssertJ, SLF4J + Logback | ✅ |
 
 ---
@@ -51,7 +51,7 @@ mvn verify -Dcucumber.filter.tags="@users and not @wip"
 Open the report:
 
 ```bash
-open target/cucumber-html-reports/overview-features.html
+open target/cucumber-html-reports/report.html
 ```
 
 ---
