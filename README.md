@@ -169,3 +169,7 @@ This project (the template itself) is released under the **MIT License** — see
 Third-party dependencies (RestAssured, Cucumber, Jackson, etc.) are declared in `pom.xml` and resolved from Maven Central at build time — none of their code is redistributed here. Full attribution and trademark disclaimers are in [NOTICE](NOTICE).
 
 © 2026 [Surya Reddy](https://github.com/surya098-pixel)
+
+---
+
+<sub>💡 If this template saved you time, [give it a star](../../stargazers) — it helps others find it. Track growth on [star-history](https://star-history.com/#surya098-pixel/api-automation-blueprint&Date).</sub>
