@@ -1,0 +1,59 @@
+name: API Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      env:
+        description: 'Target environment'
+        required: true
+        default: 'qa'
+        type: choice
+        options: [qa, staging, prod]
+      tags:
+        description: 'Cucumber tag expression (e.g. @smoke or @smoke and not @wip)'
+        required: false
+        default: ''
+
+jobs:
+  test:
+    name: RestAssured + Cucumber
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+
+      - name: Run tests
+        env:
+          API_AUTH_TOKEN: ${{ secrets.API_AUTH_TOKEN }}
+        run: |
+          mvn -B verify \
+            -Denv=${{ inputs.env || 'qa' }} \
+            -Dcucumber.filter.tags="${{ inputs.tags || '@smoke' }}"
+
+      - name: Upload Cucumber HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-html-report
+          path: target/cucumber-html-reports/
+          retention-days: 14
+
+      - name: Upload masterthought aggregated report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: masterthought-report
+          path: target/cucumber-html-reports/
+          retention-days: 14

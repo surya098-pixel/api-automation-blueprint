@@ -1,0 +1,14 @@
+{
+  "qa": {
+    "baseUrl": "https://reqres.in",
+    "authToken": ""
+  },
+  "staging": {
+    "baseUrl": "https://reqres.in",
+    "authToken": ""
+  },
+  "prod": {
+    "baseUrl": "https://reqres.in",
+    "authToken": ""
+  }
+}

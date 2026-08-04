@@ -1,0 +1,34 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Reports
+cucumber-reports/
+cucumber-html-reports/
+test-output/
+
+# Env
+.env
+*.env.local
+
+# Secrets — never commit
+src/main/resources/config/secrets.properties
+
+# Lockfiles from other tools
+node_modules/
