@@ -151,6 +151,8 @@ HTML reports are uploaded as artifacts on every run, pass or fail.
 
 Enterprise-scale API test frameworks used in production e-commerce platforms — where the same layered pattern scales to hundreds of services and thousands of scenarios. This is that pattern, distilled and generalized.
 
+Sample tests hit [JSONPlaceholder](https://jsonplaceholder.typicode.com) — a free public REST demo API — so `mvn verify` works out of the box with zero setup.
+
 ## License
 
 MIT © [Surya Reddy](https://github.com/surya098-pixel)

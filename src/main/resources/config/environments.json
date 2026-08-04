@@ -1,14 +1,14 @@
 {
   "qa": {
-    "baseUrl": "https://reqres.in",
+    "baseUrl": "https://jsonplaceholder.typicode.com",
     "authToken": ""
   },
   "staging": {
-    "baseUrl": "https://reqres.in",
+    "baseUrl": "https://jsonplaceholder.typicode.com",
     "authToken": ""
   },
   "prod": {
-    "baseUrl": "https://reqres.in",
+    "baseUrl": "https://jsonplaceholder.typicode.com",
     "authToken": ""
   }
 }

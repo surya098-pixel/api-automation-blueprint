@@ -9,16 +9,16 @@ public final class Routes {
 
     public static final class Users {
         private Users() {}
-        public static final String LIST = "/api/users";
-        public static final String BY_ID = "/api/users/{id}";
-        public static final String CREATE = "/api/users";
-        public static final String UPDATE = "/api/users/{id}";
-        public static final String DELETE = "/api/users/{id}";
+        public static final String LIST = "/users";
+        public static final String BY_ID = "/users/{id}";
+        public static final String CREATE = "/users";
+        public static final String UPDATE = "/users/{id}";
+        public static final String DELETE = "/users/{id}";
     }
 
-    public static final class Auth {
-        private Auth() {}
-        public static final String LOGIN = "/api/login";
-        public static final String REGISTER = "/api/register";
+    public static final class Posts {
+        private Posts() {}
+        public static final String LIST = "/posts";
+        public static final String BY_ID = "/posts/{id}";
     }
 }
