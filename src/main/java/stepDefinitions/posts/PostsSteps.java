@@ -4,57 +4,62 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import io.restassured.response.Response;
 import modules.posts.PostsModule;
 import modules.users.UsersModule;
 import org.assertj.core.api.Assertions;
+import utilities.ScenarioContext;
 import utilities.commonAssertions.CommonValidations;
 
 /**
  * Demonstrates <b>chained requests</b> — the single most common real-world API pattern:
  * make request A, extract a value from the response, use it in request B.
  * <p>
- * Here we fetch a user, extract their id, then list only that user's posts and
- * verify every post is actually linked back to them via {@code userId}.
+ * Uses the shared {@link ScenarioContext} so state extracted here is visible to
+ * assertion steps defined in {@code UsersSteps} (like {@code Then the response status should be N}).
  */
 public class PostsSteps {
 
     private final UsersModule users = new UsersModule();
     private final PostsModule posts = new PostsModule();
+    private final ScenarioContext ctx;
 
-    private Response lastResponse;
-    private Integer extractedUserId;
+    public PostsSteps(ScenarioContext ctx) {
+        this.ctx = ctx;
+    }
 
     @Given("I fetch the user list")
     public void fetchUserList() {
-        lastResponse = users.listUsers(1);
-        CommonValidations.statusCode(lastResponse, 200);
+        ctx.setLastResponse(users.listUsers(1));
+        CommonValidations.statusCode(ctx.getLastResponse(), 200);
     }
 
     @When("I extract the id of the first user")
     public void extractFirstUserId() {
-        extractedUserId = lastResponse.jsonPath().getInt("[0].id");
-        Assertions.assertThat(extractedUserId).as("extracted user id").isNotNull().isGreaterThan(0);
+        Integer id = ctx.getLastResponse().jsonPath().getInt("[0].id");
+        Assertions.assertThat(id).as("extracted user id").isNotNull().isGreaterThan(0);
+        ctx.put("extractedUserId", id);
     }
 
     @When("I list posts for the extracted user")
     public void listPostsForExtractedUser() {
-        Assertions.assertThat(extractedUserId).as("extracted user id must be set").isNotNull();
-        lastResponse = posts.listPostsForUser(extractedUserId);
+        Integer id = ctx.get("extractedUserId");
+        Assertions.assertThat(id).as("extractedUserId must be set").isNotNull();
+        ctx.setLastResponse(posts.listPostsForUser(id));
     }
 
     @Then("every post in the response belongs to the extracted user")
     public void everyPostBelongsToUser() {
-        java.util.List<Integer> userIds = lastResponse.jsonPath().getList("userId", Integer.class);
+        Integer extracted = ctx.get("extractedUserId");
+        java.util.List<Integer> userIds = ctx.getLastResponse().jsonPath().getList("userId", Integer.class);
         Assertions.assertThat(userIds)
                 .as("every post's userId matches the extracted user id")
                 .isNotEmpty()
-                .allMatch(id -> id.equals(extractedUserId));
+                .allMatch(id -> id.equals(extracted));
     }
 
     @And("the response contains at least {int} posts")
     public void responseContainsAtLeastNPosts(int min) {
-        int count = lastResponse.jsonPath().getList("$").size();
+        int count = ctx.getLastResponse().jsonPath().getList("$").size();
         Assertions.assertThat(count).as("post count").isGreaterThanOrEqualTo(min);
     }
 }
