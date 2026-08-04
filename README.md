@@ -153,6 +153,19 @@ Enterprise-scale API test frameworks used in production e-commerce platforms —
 
 Sample tests hit [JSONPlaceholder](https://jsonplaceholder.typicode.com) — a free public REST demo API — so `mvn verify` works out of the box with zero setup.
 
-## License
+## Part of the QA Blueprint series
 
-MIT © [Surya Reddy](https://github.com/surya098-pixel)
+Three companion templates that cover the QA automation stack end-to-end:
+
+| | Repo | Stack | For |
+|---|---|---|---|
+| 🎭 | [qa-automation-blueprint](https://github.com/surya098-pixel/qa-automation-blueprint) | Playwright + TypeScript | UI end-to-end tests |
+| 🥒 | **api-automation-blueprint** *(you are here)* | RestAssured + Cucumber + Java | API contract & regression |
+| 🚀 | [load-testing-blueprint](https://github.com/surya098-pixel/load-testing-blueprint) | Gatling + Java | Load, stress & spike |
+
+## License & attribution
+
+This project (the template itself) is released under the **MIT License** — see [LICENSE](LICENSE).
+Third-party dependencies (RestAssured, Cucumber, Jackson, etc.) are declared in `pom.xml` and resolved from Maven Central at build time — none of their code is redistributed here. Full attribution and trademark disclaimers are in [NOTICE](NOTICE).
+
+© 2026 [Surya Reddy](https://github.com/surya098-pixel)
