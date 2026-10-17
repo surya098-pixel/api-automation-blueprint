@@ -73,7 +73,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Download Cucumber HTML report
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: cucumber-html-report
           path: pages-content
